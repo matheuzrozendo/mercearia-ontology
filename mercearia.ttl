@@ -9,6 +9,14 @@
 <https://github.com/matheuzrozendo/mercearia-ontology> rdf:type owl:Ontology .
 
 #################################################################
+#    Annotation properties
+#################################################################
+
+###  http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled
+<http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
 #    Object Properties
 #################################################################
 
@@ -60,15 +68,19 @@
                rdfs:range :Dia .
 
 
-###  Propriedades auxiliares para PodeAtenderNoDia(f, p, d) -> AtendimentoDia
+###  https://github.com/matheuzrozendo/mercearia-ontology#atendimentoDia
 :atendimentoDia rdf:type owl:ObjectProperty ;
                 rdfs:domain :AtendimentoDia ;
                 rdfs:range :Dia .
 
+
+###  https://github.com/matheuzrozendo/mercearia-ontology#atendimentoFuncionario
 :atendimentoFuncionario rdf:type owl:ObjectProperty ;
                         rdfs:domain :AtendimentoDia ;
                         rdfs:range :Funcionario .
 
+
+###  https://github.com/matheuzrozendo/mercearia-ontology#atendimentoProduto
 :atendimentoProduto rdf:type owl:ObjectProperty ;
                     rdfs:domain :AtendimentoDia ;
                     rdfs:range :Produto .
@@ -95,12 +107,32 @@
 :Funcionario rdf:type owl:Class .
 
 
+###  https://github.com/matheuzrozendo/mercearia-ontology#Perecivel
+:Perecivel rdf:type owl:Class ;
+           rdfs:subClassOf :Tipo .
+
+
 ###  https://github.com/matheuzrozendo/mercearia-ontology#Produto
 :Produto rdf:type owl:Class .
 
 
+###  https://github.com/matheuzrozendo/mercearia-ontology#Produto_Limpeza
+:Produto_Limpeza rdf:type owl:Class ;
+                 rdfs:subClassOf :Tipo .
+
+
 ###  https://github.com/matheuzrozendo/mercearia-ontology#Setor
 :Setor rdf:type owl:Class .
+
+
+###  https://github.com/matheuzrozendo/mercearia-ontology#Setor_De_Alimentos
+:Setor_De_Alimentos rdf:type owl:Class ;
+                    rdfs:subClassOf :Setor .
+
+
+###  https://github.com/matheuzrozendo/mercearia-ontology#Setor_De_Limpeza
+:Setor_De_Limpeza rdf:type owl:Class ;
+                  rdfs:subClassOf :Setor .
 
 
 ###  https://github.com/matheuzrozendo/mercearia-ontology#Tipo
@@ -111,51 +143,279 @@
 #    Individuals
 #################################################################
 
-###  Dias
-:Segunda rdf:type owl:NamedIndividual ,
-                  :Dia .
-
-:Terca rdf:type owl:NamedIndividual ,
-                :Dia .
-
-
-###  Escala
+###  https://github.com/matheuzrozendo/mercearia-ontology#Escala01
 :Escala01 rdf:type owl:NamedIndividual ,
                    :Escala ;
           :EscalaInclui :Segunda ,
                         :Terca .
 
 
-###  Tipos
-:Perecivel rdf:type owl:NamedIndividual ,
-                    :Tipo .
+###  https://github.com/matheuzrozendo/mercearia-ontology#Joao
+:Joao rdf:type owl:NamedIndividual ,
+               :Funcionario ;
+      :PossuiEscala :Escala01 ;
+      :TrabalhaEm :Setor_De_Alimentos .
 
-:Produto_Limpeza rdf:type owl:NamedIndividual ,
-                          :Tipo .
 
-
-###  Produtos
+###  https://github.com/matheuzrozendo/mercearia-ontology#Laranja
 :Laranja rdf:type owl:NamedIndividual ,
                   :Produto ;
          :TemTipo :Perecivel .
 
+
+###  https://github.com/matheuzrozendo/mercearia-ontology#Perecivel
+:Perecivel rdf:type owl:NamedIndividual ,
+                    :Perecivel ,
+                    :Tipo .
+
+
+###  https://github.com/matheuzrozendo/mercearia-ontology#Produto_Limpeza
+:Produto_Limpeza rdf:type owl:NamedIndividual ,
+                          :Produto_Limpeza ,
+                          :Tipo .
+
+
+###  https://github.com/matheuzrozendo/mercearia-ontology#Sabonete
 :Sabonete rdf:type owl:NamedIndividual ,
                    :Produto ;
           :TemTipo :Produto_Limpeza .
 
 
-###  Setores
+###  https://github.com/matheuzrozendo/mercearia-ontology#Segunda
+:Segunda rdf:type owl:NamedIndividual ,
+                  :Dia .
+
+
+###  https://github.com/matheuzrozendo/mercearia-ontology#Setor_De_Alimentos
 :Setor_De_Alimentos rdf:type owl:NamedIndividual ,
-                             :Setor ;
+                             :Setor ,
+                             :Setor_De_Alimentos ;
                     :SetorTipo :Perecivel .
 
+
+###  https://github.com/matheuzrozendo/mercearia-ontology#Setor_De_Limpeza
 :Setor_De_Limpeza rdf:type owl:NamedIndividual ,
-                           :Setor ;
+                           :Setor ,
+                           :Setor_De_Limpeza ;
                   :SetorTipo :Produto_Limpeza .
 
 
-###  Funcionario
-:Joao rdf:type owl:NamedIndividual ,
-               :Funcionario ;
-      :PossuiEscala :Escala01 ;
-      :TrabalhaEm :Setor_De_Alimentos .
+###  https://github.com/matheuzrozendo/mercearia-ontology#Terca
+:Terca rdf:type owl:NamedIndividual ,
+                :Dia .
+
+
+#################################################################
+#    Rules
+#################################################################
+
+:f rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:e rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:d rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:s rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:t rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:p rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:a rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "R2" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :Funcionario ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :f
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#classPredicate> :Escala ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :e
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :EscalaInclui ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> :e ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> :d
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> :PossuiEscala ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> :f ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> :e
+                                                                                      ] ;
+                                                                            rdf:rest rdf:nil
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :TrabalhaNoDia ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :e ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> :d
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "R3" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :Funcionario ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :f
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#classPredicate> :Setor ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :s
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :SetorTipo ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> :s ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> :t
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#classPredicate> :Produto ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> :p
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#propertyPredicate> :TemTipo ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> :p ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> :t
+                                                                                                 ] ;
+                                                                                       rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                  rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#propertyPredicate> :TrabalhaEm ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#argument1> :f ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#argument2> :s
+                                                                                                            ] ;
+                                                                                                  rdf:rest rdf:nil
+                                                                                                ]
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :EResponsavel ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :f ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> :p
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "R1" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :Produto ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :p
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :TemTipo ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :p ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> :t
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#classPredicate> :Setor ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> :s
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> :SetorTipo ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> :s ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> :t
+                                                                                      ] ;
+                                                                            rdf:rest rdf:nil
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :ArmazenaEm ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :p ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> :s
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "R4" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :EResponsavel ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :f ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> :p
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :TrabalhaNoDia ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :f ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> :d
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#BuiltinAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#builtin> <http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing> ;
+                                                                             <http://www.w3.org/2003/11/swrl#arguments> ( :a
+                                                                                                                          :f
+                                                                                                                          :p
+                                                                                                                          :d
+                                                                                                                        )
+                                                                           ] ;
+                                                                 rdf:rest rdf:nil
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :AtendimentoDia ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :a
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :atendimentoFuncionario ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :a ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> :f
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :atendimentoProduto ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> :a ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> :p
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> :atendimentoDia ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> :a ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> :d
+                                                                                      ] ;
+                                                                            rdf:rest rdf:nil
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ]
+ ] .
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
