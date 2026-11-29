@@ -73,19 +73,33 @@
 #################################################################
 
 ###  https://github.com/matheuzrozendo/mercearia-ontology#Dia
-:Dia rdf:type owl:Class .
+:Dia rdf:type owl:Class ;
+     owl:disjointWith :Escala ,
+                      :Funcionario ,
+                      :Produto ,
+                      :Setor ,
+                      :Tipo .
 
 
 ###  https://github.com/matheuzrozendo/mercearia-ontology#Escala
-:Escala rdf:type owl:Class .
+:Escala rdf:type owl:Class ;
+        owl:disjointWith :Funcionario ,
+                         :Produto ,
+                         :Setor ,
+                         :Tipo .
 
 
 ###  https://github.com/matheuzrozendo/mercearia-ontology#Funcionario
-:Funcionario rdf:type owl:Class .
+:Funcionario rdf:type owl:Class ;
+             owl:disjointWith :Produto ,
+                              :Setor ,
+                              :Tipo .
 
 
 ###  https://github.com/matheuzrozendo/mercearia-ontology#Produto
-:Produto rdf:type owl:Class .
+:Produto rdf:type owl:Class ;
+         owl:disjointWith :Setor ,
+                          :Tipo .
 
 
 ###  https://github.com/matheuzrozendo/mercearia-ontology#ProdutoDeLimpeza
@@ -115,7 +129,8 @@
 
 
 ###  https://github.com/matheuzrozendo/mercearia-ontology#Setor
-:Setor rdf:type owl:Class .
+:Setor rdf:type owl:Class ;
+       owl:disjointWith :Tipo .
 
 
 ###  https://github.com/matheuzrozendo/mercearia-ontology#Tipo
