@@ -170,12 +170,14 @@
 ###  https://github.com/matheuzrozendo/mercearia-ontology#Laranja
 :Laranja rdf:type owl:NamedIndividual ,
                   :Produto ;
+         owl:differentFrom :Sabonete ;
          :TemTipo :Perecivel .
 
 
 ###  https://github.com/matheuzrozendo/mercearia-ontology#Perecivel
 :Perecivel rdf:type owl:NamedIndividual ,
-                    :Tipo .
+                    :Tipo ;
+           owl:differentFrom :Produto_Limpeza .
 
 
 ###  https://github.com/matheuzrozendo/mercearia-ontology#Produto_Limpeza
@@ -191,12 +193,14 @@
 
 ###  https://github.com/matheuzrozendo/mercearia-ontology#Segunda
 :Segunda rdf:type owl:NamedIndividual ,
-                  :Dia .
+                  :Dia ;
+         owl:differentFrom :Terca .
 
 
 ###  https://github.com/matheuzrozendo/mercearia-ontology#Setor_De_Alimentos
 :Setor_De_Alimentos rdf:type owl:NamedIndividual ,
                              :Setor ;
+                    owl:differentFrom :Setor_De_Limpeza ;
                     :SetorTipo :Perecivel .
 
 
